@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>tabula: degree planner app for BRACU and EWU students</title>
+<meta name="description" content="Every course, prerequisite, grade and fee of your department on one map, on your university's own grading scale. 25 planners for BRAC University and East West University.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="tabula: degree planner app for BRACU and EWU students">
+<meta property="og:description" content="Every course, prerequisite, grade and fee of your department on one map, on your university's own grading scale.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f2e8">
+<!-- <link rel="canonical" href="https://[tabula's domain]/"> : the domain is still to come -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/FrauncesDisplay-700.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/Fraunces-700.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<link rel="stylesheet" href="assets/ui/base.css">
+<!-- The palette and type are the client's own (Tabula Brand Guide v1.0), set through start.mjs brand:
+     Parchment ground, Linen surface, Ink text and action, Clay muted; Fraunces (the brand kit's own cuts) and Inter. -->
+<style>
+@font-face { font-family: "Fraunces Display"; src: url(fonts/FrauncesDisplay-700.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(fonts/Fraunces-700.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(fonts/Fraunces-400i.ttf) format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Fraunces Text"; src: url(fonts/FrauncesText-700.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Caveat"; src: url(fonts/Caveat-700.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+:root {
+  --p-bg: #f7f2e8; --p-surface: #efe8da; --p-ink: #2b2520; --p-muted: #6d6257;
+  --p-accent: #2b2520; --p-accent-ink: #f7f2e8; --p-action: #2b2520; --p-action-ink: #f7f2e8;
+  --p-inv-bg: #2b2520; --p-inv-surface: #37312c; --p-inv-ink: #f7f2e8; --p-inv-muted: #a39d95;
+  --p-inv-accent: #f7f2e8; --p-inv-accent-ink: #2b2520; --p-inv-action: #f7f2e8; --p-inv-action-ink: #2b2520;
+  --font-display: "Fraunces Display", "Fraunces", Georgia, serif;
+  --font-text: "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 700;
+  --display-tracking: -0.015em;
+  --display-tracking-xl: -0.02em;
+  --display-axes: normal;
+  --ground-bg: #efe8da;
+}
+</style>
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+</head>
+<body>
+<!-- type: software
+     deal: hero triptych, nav nav-centre, close close-word, footer footer-columns, rhythm space, buttons tonal,
+     mark: the client's own lockup, grounds none, effect none (the brand guide rules out generated imagery)
+     moments: pinned-chapters in #steps -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top" aria-label="tabula, home">{{LOCKUP}}</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#map">Map</a></div>
+      <div class="nav__item"><a class="nav__link" href="#steps">Steps</a></div>
+      <div class="nav__item"><a class="nav__link" href="#pricing">Pricing</a></div>
+      <div class="nav__item"><a class="nav__link" href="#tools">Tools</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#waitlist">Join the waitlist</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">BRACU and EWU degree planner</h1>
+        <p class="hero__lead">Pick your department and tabula lays out every course, prerequisite and fee on your university's own grading scale. 25 planners, 2026-27 edition.</p>
+      </div>
+      <div class="ly-collage span-6 start-4" role="img" aria-label="Three tabula planners: the CSE Degree Planner for BRAC University with its course checks, the Economics Degree Planner for East West University with its grading scale, and the Law Degree Planner for BRAC University with its deadlines">
+        <div class="ly-collage__set is-on">
+          <div class="ly-piece tb-piece tb-cover" style="--acc:#1D4ED8; left: 4%; top: 5%; width: 62%; height: 44%">
+            <div class="tb-cover__motif">{{MOTIF:bracu-cse}}</div>
+            <p class="tb-cover__k">Unofficial student planner | 2026-27 edition</p>
+            <p class="tb-cover__t">The CSE Degree Planner</p>{{UL}}
+            <p class="tb-cover__s">BRAC University</p>
+            <div class="tb-cover__stk">{{STICKER}}</div>
+          </div>
+          <div class="ly-piece tb-piece tb-card" style="--acc:#1D4ED8; left: 34%; top: 54%; width: 62%; height: 42%">
+            <p class="tb-card__h">Program Core</p>
+            <div class="tb-row"><span><b>CSE 220</b> Data Structures</span><i class="tb-tag tb-tag--ok">Ready</i></div>
+            <div class="tb-row"><span><b>CSE 221</b> Algorithms</span><i class="tb-tag tb-tag--bad">Locked</i></div>
+            <div class="tb-row"><span><b>CSE 230</b> Discrete Mathematics</span><i class="tb-tag tb-tag--info">In progress</i></div>
+          </div>
+          <div class="ly-piece tb-piece tb-kpi" style="left: 4%; top: 56%; width: 26%">
+            <span class="tb-kpi__l">CGPA</span><span class="tb-kpi__v">3.65</span><span class="tb-kpi__s">6 GPA credits</span>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece tb-piece tb-cover" style="--acc:#065F46; left: 4%; top: 5%; width: 62%; height: 44%">
+            <div class="tb-cover__motif">{{MOTIF:ewu-eco}}</div>
+            <p class="tb-cover__k">Unofficial student planner | 2026-27 edition</p>
+            <p class="tb-cover__t">The Economics Degree Planner</p>{{UL}}
+            <p class="tb-cover__s">East West University</p>
+            <div class="tb-cover__stk">{{STICKER}}</div>
+          </div>
+          <div class="ly-piece tb-piece tb-card" style="--acc:#065F46; left: 40%; top: 54%; width: 56%; height: 42%">
+            <p class="tb-card__h">The grading scale</p>
+            <div class="tb-scale"><span>Letter</span><span>Marks from</span><span>Point</span></div>
+            <div class="tb-row tb-row--3"><b>A+</b><span>80%</span><span>4.00</span></div>
+            <div class="tb-row tb-row--3"><b>A</b><span>75%</span><span>3.75</span></div>
+            <div class="tb-row tb-row--3"><b>A-</b><span>70%</span><span>3.50</span></div>
+          </div>
+          <div class="ly-piece tb-piece tb-kpi" style="left: 4%; top: 56%; width: 32%">
+            <span class="tb-kpi__l">Tuition, 12 credits</span><span class="tb-kpi__v">Tk 66,000</span><span class="tb-kpi__s">Tk 5,500 a credit</span>
+          </div>
+        </div>
+        <div class="ly-collage__set" aria-hidden="true">
+          <div class="ly-piece tb-piece tb-cover" style="--acc:#44403C; left: 4%; top: 5%; width: 62%; height: 44%">
+            <div class="tb-cover__motif">{{MOTIF:bracu-law}}</div>
+            <p class="tb-cover__k">Unofficial student planner | 2026-27 edition</p>
+            <p class="tb-cover__t">The Law Degree Planner</p>{{UL}}
+            <p class="tb-cover__s">BRAC University</p>
+            <div class="tb-cover__stk">{{STICKER}}</div>
+          </div>
+          <div class="ly-piece tb-piece tb-card" style="--acc:#44403C; left: 40%; top: 54%; width: 56%; height: 42%">
+            <p class="tb-card__h">Next up</p>
+            <div class="tb-row"><span><b>Case brief</b> LAW 103</span><em class="tb-days tb-days--warn">2d</em></div>
+            <div class="tb-row"><span><b>Moot memorial</b> LAW 104</span><em class="tb-days tb-days--warn">6d</em></div>
+            <div class="tb-row"><span><b>Mid-term</b> LAW 102</span><em class="tb-days">12d</em></div>
+          </div>
+          <div class="ly-piece tb-piece tb-kpi" style="left: 4%; top: 56%; width: 32%">
+            <span class="tb-kpi__l">Credits earned</span><span class="tb-kpi__v">42</span><span class="tb-kpi__s">of 147 required</span>
+          </div>
+        </div>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="#waitlist">Join the waitlist</a></div>
+    </div></div>
+  </section>
+
+  <section class="section" id="map" aria-labelledby="map-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="map-h" class="span-5">Your whole degree on one map</h2>
+        <div class="span-6 start-7 stack-4">
+          <p class="muted">Every course your department publishes, with its prerequisites. Give each one a semester and a grade, and tabula marks what is done, ready or still locked.</p>
+          <a class="link" href="#steps">See the three steps</a>
+        </div>
+      </div>
+      <div class="ui app fill tb-app" role="img" aria-label="The CSE Degree Planner's Degree map: the Program Core courses with their status beside the CGPA, the credit map and the courses that open the most others">
+        <div class="app__pane app__pane--list">
+          <div class="tb-app__bar">{{MARK}}<span><b>The CSE Degree Planner</b><small>BRACU edition · Degree</small></span></div>
+          <div class="tb-pills"><i class="is-on">All</i><i>This semester</i><i>Ready to take</i><i>Locked</i><i>Done</i></div>
+          <div class="tb-list">
+            <div class="tb-course"><span><b>CSE 110</b> Programming Language I<small>Fall 2024 · A</small></span><i class="tb-tag tb-tag--ok">Completed</i></div>
+            <div class="tb-course"><span><b>CSE 111</b> Programming Language II<small>Spring 2025 · B+</small></span><i class="tb-tag tb-tag--ok">Completed</i></div>
+            <div class="tb-course"><span><b>CSE 220</b> Data Structures<small>prereq: CSE 111</small></span><i class="tb-tag tb-tag--ok">Ready</i></div>
+            <div class="tb-course"><span><b>CSE 221</b> Algorithms<small>needs CSE 220</small></span><i class="tb-tag tb-tag--bad">Locked</i></div>
+            <div class="tb-course"><span><b>CSE 230</b> Discrete Mathematics<small>Fall 2026</small></span><i class="tb-tag tb-tag--info">In progress</i></div>
+            <div class="tb-course"><span><b>CSE 250</b> Circuits and Electronics<small>prereq: PHY 112</small></span><i class="tb-tag tb-tag--warn">Check prereq</i></div>
+            <div class="tb-course"><span><b>CSE 260</b> Digital Logic Design<small>no prerequisite printed</small></span><i class="tb-tag tb-tag--ok">Open</i></div>
+            <div class="tb-course"><span><b>CSE 320</b> Data Communications<small>no prerequisite printed</small></span><i class="tb-tag tb-tag--ok">Open</i></div>
+            <div class="tb-course"><span><b>CSE 321</b> Operating System<small>needs CSE 221</small></span><i class="tb-tag tb-tag--bad">Locked</i></div>
+            <div class="tb-course"><span><b>CSE 331</b> Automata and Computability<small>needs CSE 221</small></span><i class="tb-tag tb-tag--bad">Locked</i></div>
+            <div class="tb-course"><span><b>CSE 340</b> Computer Architecture<small>needs CSE 260</small></span><i class="tb-tag tb-tag--bad">Locked</i></div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open">
+          <div class="tb-open">
+            <div class="tb-kpis">
+              <div class="tb-kpi"><span class="tb-kpi__l">CGPA</span><span class="tb-kpi__v">3.65</span></div>
+              <div class="tb-kpi"><span class="tb-kpi__l">Earned</span><span class="tb-kpi__v">6 / 136</span></div>
+              <div class="tb-kpi"><span class="tb-kpi__l">In progress</span><span class="tb-kpi__v">3</span></div>
+            </div>
+            <div class="tb-card tb-card--flat" style="--acc:#1D4ED8">
+              <p class="tb-card__h">Credit map</p>
+              <div class="tb-meter"><span><b>Program Core</b><small>6 / 75 (+3 planned)</small></span><i style="--w: 8%"></i></div>
+              <div class="tb-meter"><span><b>Remaining credits from your advising sheet</b><small>0 / 61</small></span><i style="--w: 0%"></i></div>
+            </div>
+            <div class="tb-card tb-card--flat" style="--acc:#1D4ED8">
+              <p class="tb-card__h">What unlocks what</p>
+              <div class="tb-row"><span><b>CSE 110</b> opens 15 later courses</span><i class="tb-tag tb-tag--ok">Completed</i></div>
+              <div class="tb-row"><span><b>CSE 111</b> opens 14 later courses</span><i class="tb-tag tb-tag--ok">Completed</i></div>
+              <div class="tb-row"><span><b>CSE 220</b> opens 10 later courses</span><i class="tb-tag">Not scheduled</i></div>
+              <div class="tb-row"><span><b>CSE 221</b> opens 8 later courses</span><i class="tb-tag">Not scheduled</i></div>
+              <div class="tb-row"><span><b>CSE 260</b> opens 6 later courses</span><i class="tb-tag">Not scheduled</i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="steps" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="steps-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="steps-h">Three steps to a full plan</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Pick your university and department</h3>
+            <p>Twelve BRACU and thirteen EWU planners, each built from that department's own course list, rules and fees.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="The planner picker with BRAC University chosen and four department planners: Architecture, BBS, Biotechnology and CSE">
+              <div class="tb-phone">
+                <div class="tb-phone__body">
+                  <p class="tb-h">Choose your planner</p>
+                  <div class="tb-pills"><i class="is-on">BRAC University</i><i>East West University</i></div>
+                  <div class="tb-picks">{{PICKS}}</div>
+                </div>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Put in what you have taken</h3>
+            <p>Choose the semester and the grade for each course. Credits and CGPA follow on your university's own scale.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Two CSE courses with their semester and grade chosen and marked Completed, and Data Structures marked Ready">
+              <div class="tb-phone" style="--acc:#1D4ED8; --tint:#DBEAFE">
+                <div class="tb-phone__top">{{MARK}}<span><b>The CSE Degree Planner</b><small>BRACU edition · Degree</small></span></div>
+                <div class="tb-phone__body">
+                  <div class="tb-course tb-course--edit"><span><b>CSE 110</b> Programming Language I</span><span class="tb-sel">Fall 2024</span><span class="tb-sel">A</span><i class="tb-tag tb-tag--ok">Completed</i></div>
+                  <div class="tb-course tb-course--edit"><span><b>CSE 111</b> Programming Language II</span><span class="tb-sel">Spring 2025</span><span class="tb-sel">B+</span><i class="tb-tag tb-tag--ok">Completed</i></div>
+                  <div class="tb-course tb-course--edit"><span><b>CSE 220</b> Data Structures</span><span class="tb-sel tb-sel--empty">Semester</span><span class="tb-sel tb-sel--empty">Grade</span><i class="tb-tag tb-tag--ok">Ready</i></div>
+                </div>
+                <div class="tb-phone__tabs">{{TABS:degree}}</div>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>See what you can take next</h3>
+            <p>Ready and Locked tags show what each grade opens. The CGPA tab works out the GPA your target needs.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="The CGPA tab: a CGPA of 3.65, the GPA needed next semester for a 3.70 target, and the merit scholarship lines">
+              <div class="tb-phone" style="--acc:#1D4ED8; --tint:#DBEAFE">
+                <div class="tb-phone__top">{{MARK}}<span><b>The CSE Degree Planner</b><small>BRACU edition · CGPA</small></span></div>
+                <div class="tb-phone__body">
+                  <div class="tb-kpis tb-kpis--2"><div class="tb-kpi"><span class="tb-kpi__l">CGPA</span><span class="tb-kpi__v">3.65</span></div><div class="tb-kpi"><span class="tb-kpi__l">Target</span><span class="tb-kpi__v">3.70</span></div></div>
+                  <p class="tb-note">Next semester you need a GPA of <b>3.72</b> on 12 credits.</p>
+                  <div class="tb-row"><span><b>3.70</b> 10% merit waiver</span><i class="tb-tag tb-tag--warn">below by 0.05</i></div>
+                  <div class="tb-row"><span><b>2.00</b> probation line</span><i class="tb-tag tb-tag--ok">above by 1.65</i></div>
+                </div>
+                <div class="tb-phone__tabs">{{TABS:cgpa}}</div>
+              </div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" style="--hm: 2" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-4 stack-4">
+          <h2 id="pricing-h">Pricing</h2>
+          <p class="muted">Pay through SSLCommerz by card, bKash, Nagad or Rocket. Premium never renews by itself.</p>
+          <p>Both plans open all 25 planners, save to your account and export backups the HTML planners can read.</p>
+          <a class="link" href="#tools">See the semester tools</a>
+        </div>
+        <article class="card card--plan span-4 start-5">
+          <h3>Free</h3>
+          <p class="muted">For mapping your degree</p>
+          <p class="price"><span class="t-stat">Tk 0</span></p>
+          <ul class="checks">
+            <li>The Degree map with Ready and Locked checks</li>
+            <li>CGPA, target and retake what-ifs</li>
+            <li>Rules on grades, loads and scholarships</li>
+            <li>Backup export and import</li>
+          </ul>
+        </article>
+        <article class="card card--plan span-4 start-9 is-featured">
+          <h3>Premium</h3>
+          <p class="muted">For running each semester</p>
+          <p class="price"><span class="t-stat">Tk 199</span><span class="muted">for 30 days, or Tk 1,999 for 365</span></p>
+          <ul class="checks">
+            <li>Money: the semester bill and fee dates</li>
+            <li>Semester: tasks, routine and semester pages</li>
+            <li>Toolkit: your department's logs and calculators</li>
+            <li>The Excel tracker and printed degree maps</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="tools" aria-labelledby="tools-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="tools-h">The semester tools in Premium. <span class="muted">Fees, deadlines, classes and logs.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Adds up the semester bill</h3>
+            <p>Twelve credits at Tk 8,250 plus BRACU's Tk 14,175 semester fee comes to Tk 113,175 before any waiver.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:40px;--ay-sm:24px">
+                <div class="ui tb-phone tb-phone--card" style="--acc:#1D4ED8; --tint:#DBEAFE" role="img" aria-label="The Money tab: this semester's bill, tuition Tk 99,000 plus the Tk 14,175 semester fee, Tk 113,175 in all">
+                  <div class="tb-phone__top">{{MARK}}<span><b>The CSE Degree Planner</b><small>BRACU edition · Money</small></span></div>
+                  <div class="tb-phone__body">
+                    <p class="tb-h">Money</p>
+                    <div class="tb-card"><p class="tb-card__h">This semester's bill</p>
+                      <div class="tb-row"><span>Tuition: 12 credits x Tk 8,250</span><span class="tb-num">Tk 99,000</span></div>
+                      <div class="tb-row"><span>Semester fee</span><span class="tb-num">Tk 14,175</span></div>
+                      <div class="tb-row tb-row--total"><span>Total</span><span class="tb-num tb-big">Tk 113,175</span></div></div>
+                    <div class="tb-card tb-card--linen"><p class="tb-card__h">The whole degree, roughly</p><p class="tb-note">136 credits x Tk 8,250 = <b>Tk 1,122,000</b> in tuition, before any waiver.</p></div></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Counts down to fee dates</h3>
+            <p>Type the dates from the Registrar's calendar once, and each one counts down on your Home tab.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:40px;--ay-sm:24px">
+                <div class="ui tb-phone tb-phone--card" style="--acc:#1D4ED8; --tint:#DBEAFE" role="img" aria-label="The fee-date ladder: self-registration in 6 days, classes begin in 12 days, the last day to drop with a full refund in 26 days">
+                  <div class="tb-phone__top">{{MARK}}<span><b>The CSE Degree Planner</b><small>BRACU edition · Money</small></span></div>
+                  <div class="tb-phone__body">
+                    <p class="tb-h">Dates that cost money</p>
+                    <div class="tb-card">
+                      <div class="tb-row"><span>Fee-payment window opens</span><span class="tb-sum">passed</span></div>
+                      <div class="tb-row"><span>Self-registration</span><em class="tb-days tb-days--warn">6d</em></div>
+                      <div class="tb-row"><span>Classes begin</span><em class="tb-days">12d</em></div>
+                      <div class="tb-row"><span>Last day to drop with 100% refund</span><em class="tb-days">26d</em></div>
+                      <div class="tb-row"><span>Last day to drop with 75% refund</span><em class="tb-days">33d</em></div>
+                      <div class="tb-row"><span>Mid-term examinations begin</span><em class="tb-days">54d</em></div></div></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+            <h3>Flags clashes in your routine</h3>
+            <p>Add each section once with its days and times. Two classes in one slot turn the grid red.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:40px;--ay-sm:24px">
+                <div class="ui tb-phone tb-phone--card" style="--acc:#1D4ED8; --tint:#DBEAFE" role="img" aria-label="A weekly routine grid where CSE 220 and CSE 230 overlap on Sunday at 11 am, marked red">
+                  <div class="tb-phone__top">{{MARK}}<span><b>The CSE Degree Planner</b><small>BRACU edition · Semester</small></span></div>
+                  <div class="tb-phone__body">
+                    <p class="tb-h">My routine</p>
+                    <div class="tb-card"><div class="tb-grid">
+                      <span></span><b>Sun</b><b>Mon</b><b>Tue</b><b>Wed</b>
+                      <em>9am</em><i class="on">CSE 220</i><i></i><i class="on">CSE 220</i><i></i>
+                      <em>11am</em><i class="clash">Clash</i><i class="on">CSE 230</i><i></i><i class="on">CSE 230</i>
+                      <em>2pm</em><i></i><i class="on">MAT 120</i><i></i><i class="on">MAT 120</i></div></div>
+                    <div class="tb-card"><div class="tb-row"><span><b>CSE 220</b> Sec 04 · Sun Tue 9:30</span></div><div class="tb-row"><span><b>CSE 230</b> Sec 02 · Sun Mon Wed 11:00</span></div></div></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+        <article class="card card--row card--open span-6">
+            <h3>Keeps your department's logs</h3>
+            <p>CSE gets a final-year tracker, Law a case bank and reading log, each with its own flags.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:40px;--ay-sm:24px">
+                <div class="ui tb-phone tb-phone--card" style="--acc:#1D4ED8; --tint:#DBEAFE" role="img" aria-label="The final-year milestones log: three milestones, one done, one due this week, one on track">
+                  <div class="tb-phone__top">{{MARK}}<span><b>The CSE Degree Planner</b><small>BRACU edition · Toolkit</small></span></div>
+                  <div class="tb-phone__body">
+                    <p class="tb-h">The CSE toolkit</p>
+                    <div class="tb-card"><p class="tb-card__h">Final-year milestones</p>
+                      <p class="tb-sum"><b>3</b> milestones <b>1</b> done <b>0</b> overdue</p>
+                      <div class="tb-row"><span>Proposal approved</span><i class="tb-tag tb-tag--ok">Done</i></div>
+                      <div class="tb-row"><span>Literature review</span><i class="tb-tag tb-tag--warn">This week</i></div>
+                      <div class="tb-row"><span>First working demo</span><i class="tb-tag tb-tag--ok">On track</i></div></div>
+                    <div class="tb-card tb-card--linen"><p class="tb-card__h">Projects</p><p class="tb-note">Every project you build, its stack, link and hours.</p></div></div>
+                </div>
+              </div></div>
+            </div>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="planners" style="--hm: 2" aria-labelledby="planners-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="planners-h" class="span-6">25 planners, one for each department</h2>
+        <p class="span-5 start-8 muted">Each keeps its department's colour, course list, fees and grading scale. Independent and unofficial, read from the universities' pages in October 2026.</p>
+      </div>
+      <div class="tb-wall" role="list" aria-label="The 25 planners">{{WALL}}</div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" style="--hm: 2" aria-labelledby="questions-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-5 stack-4">
+        <h2 id="questions-h">Questions</h2>
+        <p class="muted">Write to us if yours is not here.</p>
+        <a class="link" href="mailto:hello@tabula.example">Email us</a>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3>Is tabula official?</h3><p>No. It is an independent study product, not produced by or affiliated with BRAC University or East West University. Confirm what matters with your Registrar.</p></div>
+        <div class="faq__item"><h3>Where do the courses and fees come from?</h3><p>From each university's published pages, read in October 2026. Every planner names its sources and the date.</p></div>
+        <div class="faq__item"><h3>Does my plan move to a new phone?</h3><p>Yes. What you type saves to your account and comes back when you sign in on another phone.</p></div>
+        <div class="faq__item"><h3>Does Premium renew by itself?</h3><p>No. You pay once for 30 or 365 days, and paying again adds the time on top.</p></div>
+        <div class="faq__item"><h3>Can I bring my data from the HTML planner?</h3><p>Yes. Export a backup from the HTML file and import it under More in the app.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="waitlist" style="--hm: 2" aria-labelledby="waitlist-h">
+    <div class="wrap grid grid--top fill">
+      <div class="span-6 stack-4">
+        <h2 id="waitlist-h">The waitlist for Android and iOS</h2>
+        <p class="muted">tabula is coming to the Play Store and the App Store. Leave your email and we write once, on the day it is out.</p>
+        <form class="form" action="mailto:hello@tabula.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the waitlist. We write once, when tabula is out." novalidate>
+          <div class="field"><label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
+            <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
+          <div class="field"><label for="f-uni">University</label>
+            <select id="f-uni" name="university" required aria-describedby="f-uni-err"><option value="">Choose one</option><option>BRAC University</option><option>East West University</option></select>
+            <p class="field__error" id="f-uni-err" hidden>Choose your university.</p></div>
+          <div class="btn-row"><button class="btn btn--primary" type="submit">Join the waitlist</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+      <div class="frame frame--split tb-frame span-6 start-7" role="img" aria-label="The tabula Home tab for the CSE Degree Planner: the cover, the CGPA and credits, and the next deadlines">
+        <div class="tb-phone tb-phone--tall" style="--acc:#1D4ED8; --tint:#DBEAFE">
+          <div class="tb-phone__top">{{MARK}}<span><b>The CSE Degree Planner</b><small>BRACU edition · Home</small></span></div>
+          <div class="tb-phone__body">
+            <div class="tb-cover tb-cover--in">
+              <div class="tb-cover__motif">{{MOTIF:bracu-cse}}</div>
+              <p class="tb-cover__k">Unofficial student planner | 2026-27 edition</p>
+              <p class="tb-cover__t">The CSE Degree Planner</p>{{UL}}
+            </div>
+            <div class="tb-kpis tb-kpis--2"><div class="tb-kpi"><span class="tb-kpi__l">CGPA</span><span class="tb-kpi__v">3.65</span></div><div class="tb-kpi"><span class="tb-kpi__l">Credits earned</span><span class="tb-kpi__v">6</span></div></div>
+            <div class="tb-card">
+              <p class="tb-card__h">Next up</p>
+              <div class="tb-row"><span>Self-registration</span><em class="tb-days tb-days--warn">6d</em></div>
+              <div class="tb-row"><span>Quiz 2 · CSE 230</span><em class="tb-days">9d</em></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Plan your next semester in tabula</h2><p class="t-lead">The Degree map and CGPA are free. Premium starts at Tk 199 for 30 days.</p></div>
+        <a class="btn btn--primary" href="#waitlist">Join the waitlist<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word tb-word" aria-hidden="true">{{WORDMARK}}</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top" aria-label="tabula, back to the top">{{LOCKUP}}</a>
+          <p class="footer__lede">Real plans, real numbers.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Planner</h3><ul><li><a href="#map">Map</a></li><li><a href="#steps">Steps</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Premium</h3><ul><li><a href="#pricing">Pricing</a></li><li><a href="#tools">Tools</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Planners</h3><ul><li><a href="#planners">Departments</a></li><li><a href="#waitlist">Waitlist</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#questions">Questions</a></li><li><a href="mailto:hello@tabula.example">Contact</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 tabula. Independent, unofficial study products, not produced by, affiliated with or endorsed by BRAC University or East West University.</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

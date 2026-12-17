@@ -1,0 +1,161 @@
+/* tabula site: page CSS only inside visuals (the drawn app screens, the app frame, the planners wall)
+   and the client's own logo. Tokens come from system.css and the :root block in index.html. */
+
+/* the client's lockup and wordmark (brand guide: never re-set in type) */
+.nav__logo .tb-lockup { display: block; height: 26px; width: auto; }
+.closing__links .nav__logo .tb-lockup { height: 32px; }
+.close__word.tb-word { display: block; line-height: 0; }
+.close__word .tb-wordmark { display: block; height: clamp(72px, 14vw, 200px); width: auto; max-width: 100%; }
+
+/* ---------------------------------------------------------------- the app's own UI, drawn in HTML */
+.tb-piece, .tb-phone, .tb-app, .tb-card, .tb-wall { --tb-rule: #d8cfbf; --tb-linen: #efe8da; --tb-clay: #6d6257; --tb-ink: #2b2520; font-family: var(--font-text); color: var(--tb-ink); }
+.tb-tag { display: inline-block; font: 600 12px/1.5 var(--font-text); font-style: normal; padding: 1px 8px; border-radius: 99px; background: #efe8da; color: #6d6257; white-space: nowrap; }
+.tb-tag--ok { background: #e6efd8; color: #3f6610; }
+.tb-tag--warn { background: #fbefcb; color: #6e4300; }
+.tb-tag--bad { background: #fae9dc; color: #8a2a1a; }
+.tb-tag--info { background: #e8ecf1; color: #3f4a5c; }
+.tb-days { font: 700 15px/1 "Fraunces", Georgia, serif; font-style: normal; color: #3f6610; }
+.tb-days--warn { color: #6e4300; }
+.tb-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tb-big { font: 700 18px/1 "Fraunces", Georgia, serif; }
+
+.tb-card { background: #fff; border: 1px solid var(--tb-rule); border-radius: 12px; padding: 14px 16px; }
+.tb-card--flat { margin-top: 12px; }
+.tb-card__h { margin: 0 0 6px; font: 700 17px/1.2 "Fraunces", Georgia, serif; color: var(--acc, var(--tb-ink)); }
+.tb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--tb-linen); font-size: 13px; line-height: 1.35; }
+.tb-row:first-of-type { border-top: 0; }
+.tb-row b { font-weight: 600; }
+.tb-row--total { font-weight: 600; }
+.tb-row--3 { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+.tb-scale { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 5px 0; border-radius: 6px; background: var(--acc); color: #fff; font: 600 12px/1.3 var(--font-text); }
+.tb-scale span, .tb-row--3 > * { padding-left: 8px; }
+.tb-sum { margin: 0 0 4px; font-size: 13px; color: var(--tb-clay); }
+.tb-sum b { font: 700 16px/1 "Fraunces", Georgia, serif; color: var(--tb-ink); margin-left: 6px; }
+.tb-sum b:first-child { margin-left: 0; }
+.tb-note { margin: 10px 0; font-size: 13px; line-height: 1.45; }
+
+.tb-kpi { display: grid; gap: 2px; background: #fff; border: 1px solid var(--tb-rule); border-radius: 12px; padding: 10px 12px; }
+.tb-kpi__l { font: 600 12px/1.3 var(--font-text); color: var(--tb-clay); }
+.tb-kpi__v { font: 700 26px/1.1 "Fraunces", Georgia, serif; }
+.tb-kpi__s { font-size: 12px; color: var(--tb-clay); }
+.tb-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.tb-kpis--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; }
+
+.tb-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.tb-pills i { font: 600 12px/1 var(--font-text); font-style: normal; padding: 6px 10px; border: 1px solid var(--tb-ink); border-radius: 99px; background: #fff; white-space: nowrap; }
+.tb-pills i.is-on { background: var(--tb-ink); color: #fff; }
+
+.tb-meter { display: grid; gap: 6px; padding: 6px 0; font-size: 13px; }
+.tb-meter span { display: flex; justify-content: space-between; gap: 10px; }
+.tb-meter small { color: var(--tb-clay); white-space: nowrap; }
+.tb-meter i { display: block; height: 8px; border-radius: 99px; background: var(--tb-linen); position: relative; overflow: hidden; }
+.tb-meter i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: max(var(--w), 0px); border-radius: 99px; background: var(--acc); }
+
+/* the cover block: a department's colour, the kicker, the name in Fraunces Display, the marker underline */
+.tb-cover { background: var(--acc); color: #fff; border-radius: 14px; padding: 16px 18px; overflow: hidden; container-type: inline-size; }
+.tb-cover__motif { position: absolute; right: -6%; bottom: -10%; width: 62%; height: 80%; color: #fff; opacity: .26; pointer-events: none; }
+.tb-cover__motif svg { width: 100%; height: 100%; }
+.tb-cover__k { position: relative; margin: 0 0 8px; font: 600 max(10px, 3.4cqi)/1.3 var(--font-text); opacity: .9; }
+.tb-cover__t { position: relative; margin: 0; max-width: 78%; font: 700 max(18px, 9.2cqi)/1.04 var(--font-display); letter-spacing: -0.01em; }
+.tb-cover .tb-ul { position: relative; display: block; width: 34%; height: 10px; margin: 6px 0 8px; }
+.tb-cover__s { position: relative; margin: 0; font: italic 400 max(12px, 4.4cqi)/1.3 "Fraunces", Georgia, serif; opacity: .95; }
+.tb-cover__stk { position: absolute; right: 10px; top: 10px; width: max(40px, 16cqi); }
+.tb-cover__stk svg { display: block; width: 100%; height: auto; }
+.tb-piece.tb-cover { position: absolute; }
+
+/* the hero collage pieces: the planners' own surfaces over the kit's piece ground */
+.ly-collage .ly-piece.tb-cover { background: var(--acc); border-radius: 14px; box-shadow: none; padding: 16px 18px; }
+.ly-collage .ly-piece.tb-card { background: #fff; border: 1px solid var(--tb-rule); border-radius: 12px; box-shadow: none; padding: 14px 16px; }
+.ly-collage .ly-piece.tb-kpi { background: #fff; border: 1px solid var(--tb-rule); border-radius: 12px; box-shadow: none; padding: 10px 12px; overflow: visible; }
+
+/* a phone screen */
+.tb-phone { width: min(300px, 100%); height: 100%; max-height: 520px; display: flex; flex-direction: column; background: #f7f2e8; border: 1px solid var(--tb-rule); border-radius: 28px; overflow: hidden; box-shadow: 0 1px 0 rgba(43, 37, 32, .06); }
+.tb-phone__top { display: flex; align-items: center; gap: 8px; padding: 14px 14px 10px; border-bottom: 1px solid var(--tb-rule); }
+.tb-phone__top span, .tb-app__bar span { display: grid; min-width: 0; }
+.tb-phone__top b, .tb-app__bar b { font: 700 14px/1.15 "Fraunces", Georgia, serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-phone__top small, .tb-app__bar small { font-size: 12px; color: var(--tb-clay); }
+.tb-mark { width: 22px; height: 22px; flex: none; }
+.tb-phone__body { flex: 1; min-height: 0; padding: 12px 14px; overflow: hidden; display: grid; align-content: start; gap: 8px; }
+.tb-phone__tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--tb-rule); background: #fff; padding: 4px; }
+.tb-tab { display: grid; justify-items: center; gap: 1px; font: 600 12px/1.2 var(--font-text); color: var(--tb-clay); padding: 3px 0; border-radius: 8px; }
+.tb-tab:nth-child(n+5) { display: none; }
+.tb-tab svg { width: 18px; height: 18px; }
+.tb-tab.is-on { color: var(--acc); background: var(--tint); }
+.tb-h { margin: 0; font: 700 18px/1.15 var(--font-display); }
+.tb-picks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tb-pick { position: relative; overflow: hidden; display: grid; align-content: end; min-height: 92px; padding: 10px; border-radius: 12px; background: var(--acc); color: #fff; }
+.tb-pick small { position: relative; font: 600 12px/1.2 var(--font-text); opacity: .9; }
+.tb-pick b { position: relative; font: 700 14px/1.1 "Fraunces", Georgia, serif; }
+.tb-course { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--tb-linen); font-size: 13px; line-height: 1.35; }
+.tb-course:first-child { border-top: 0; }
+.tb-course > span { display: grid; min-width: 0; }
+.tb-course b { font-weight: 600; }
+.tb-course small { color: var(--tb-clay); font-size: 12px; }
+.tb-course--edit { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px 8px; }
+.tb-course--edit > span:first-child { grid-column: 1 / -1; }
+.tb-sel { border: 1px solid var(--tb-rule); border-radius: 8px; padding: 5px 8px; background: #fff; font-size: 12px; }
+.tb-sel--empty { color: #9a8f80; }
+.tb-cover--in { position: relative; min-height: 120px; }
+
+/* ---------------------------------------------------------------- the app frame (sections-library: app-frame) */
+.app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+.app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+.app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+@media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+@media (max-width: 1023px) {
+  .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .app > .app__pane--list { max-height: 252px; }
+  .app > .app__pane--list::after { display: none; }
+  .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+}
+@media (max-width: 639px) {
+  .app.ui { grid-template-rows: minmax(0, 1fr); }
+  .app > .app__pane--list { display: none; }
+  .app > .app__pane + .app__pane { border-top: 0; }
+}
+.tb-app { --u-bg: #f7f2e8; }
+.tb-app__bar { display: flex; align-items: center; gap: 10px; padding: 16px 20px 12px; border-bottom: 1px solid #d8cfbf; }
+.tb-app .tb-pills { padding: 12px 20px; }
+.tb-list { padding: 0 20px; }
+.tb-open { padding: 20px; background: #f7f2e8; }
+
+/* ---------------------------------------------------------------- the planners wall */
+.tb-wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; margin-top: var(--s-7); border-radius: var(--r-lg); overflow: hidden; }
+.tb-tile { position: relative; overflow: hidden; display: grid; align-content: end; min-height: 96px; padding: 12px 14px; background: var(--acc); color: #fff; }
+.tb-tile__motif { position: absolute; right: -8%; bottom: -16%; width: 70%; height: 110%; color: #fff; opacity: .26; pointer-events: none; }
+.tb-tile__motif svg { width: 100%; height: 100%; }
+.tb-tile b { position: relative; font: 700 20px/1.1 "Fraunces", Georgia, serif; }
+.tb-tile small { position: relative; font: 600 13px/1.3 var(--font-text); opacity: .9; }
+@media (max-width: 1023px) { .tb-tile { min-height: 80px; padding: 10px; } .tb-tile b { font-size: 16px; } }
+@media (max-width: 639px) {
+  .tb-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tb-tile { min-height: 52px; padding: 6px 8px; }
+  .tb-tile b { font-size: 13px; }
+  .tb-tile small { font-size: 12px; }
+}
+
+/* ---------------------------------------------------------------- the waitlist frame and the step visuals */
+.tb-frame { display: flex; justify-content: center; align-items: flex-start; padding-top: var(--s-7); background: var(--ground-bg); border-radius: var(--r-lg); overflow: hidden; }
+.tb-frame .tb-phone { height: auto; max-height: none; }
+.mo-pc__visual--lit .tb-phone { max-height: 100%; }
+.form select { width: 100%; height: 48px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); padding: 0 var(--s-4); font: inherit; color: var(--ink); }
+
+/* the routine grid inside the Tools card */
+.tb-grid { display: grid; grid-template-columns: 40px repeat(4, minmax(0, 1fr)); gap: 3px; margin-top: 6px; font-size: 12px; }
+.tb-grid b { text-align: center; font-weight: 600; color: var(--tb-clay); padding: 2px 0; }
+.tb-grid em { font-style: normal; font-weight: 600; color: var(--tb-clay); padding-top: 8px; }
+.tb-grid i { display: flex; align-items: center; min-height: 40px; padding: 3px 5px; border-radius: 6px; background: var(--tb-linen); font: 600 12px/1.2 var(--font-text); font-style: normal; color: #fff; }
+.tb-grid i.on { background: var(--acc); }
+.tb-grid i.clash { background: #b91c1c; }
+
+/* the Tools cards: one panel height for the group, each card sits low and is cut by the panel's foot */
+
+/* a plan's price: the amount, then its terms under it */
+.card--plan .price { flex-wrap: wrap; row-gap: 4px; }
+.card--plan .price > .muted { flex-basis: 100%; }
+
+/* the Tools cards hold a phone screen that rises from the panel and is cut by its fade */
+.tb-phone--card { height: auto; max-height: none; width: 100%; border-radius: 24px; }
+.tb-phone--card .tb-phone__body { gap: 10px; }
+.tb-card--linen { background: var(--tb-linen); border-color: transparent; }
