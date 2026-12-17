@@ -21,9 +21,13 @@ const markInner = art.lockup.match(/<g>[\s\S]*?<\/g>/)[0];
 const mark = `<svg class="tb-mark" viewBox="14 8 84 84" aria-hidden="true" focusable="false">${markInner}</svg>`;
 const wordInner = art.lockup.match(/<g transform="translate[\s\S]*?<\/g>/)[0];
 const wordmark = `<svg class="tb-wordmark" viewBox="122 9 210 82" aria-hidden="true" focusable="false">${wordInner}</svg>`;
-const sticker = strip(art.sticker)
-  .replace('<svg', '<svg aria-hidden="true" focusable="false"')
-  .replace(/font-family="Inter TT"/g, 'font-family="Inter"');
+// The sticker's lettering (Caveat and Inter) traced to paths once (src/sticker-outlined.json), so the
+// page loads no Caveat file; it is defined once as a symbol and reused.
+const stickerSvg = JSON.parse(readFileSync(join(here, 'src/sticker-outlined.json'), 'utf8'));
+const stickerSymbol = stickerSvg
+  .replace(/^<svg[^>]*viewBox="([^"]*)"[^>]*>/, '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="tb-sticker" viewBox="$1">')
+  .replace(/<\/svg>$/, '</symbol></svg>');
+const sticker = '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><use href="#tb-sticker"/></svg>';
 const ul = `<svg class="tb-ul" viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="${art.ul[0]}" fill="none" stroke="#F2A900" stroke-width="3.2" stroke-linecap="round"/><path d="${art.ul[1]}" fill="none" stroke="#F2A900" stroke-width="2.2" stroke-linecap="round" opacity=".7"/></svg>`;
 const motif = (id) => strip(byId[id].motif).replace('<svg', '<svg aria-hidden="true" focusable="false"');
 
@@ -48,7 +52,8 @@ let html = readFileSync(join(here, 'src/index.template.html'), 'utf8')
   .replaceAll('{{WALL}}', wall)
   .replaceAll('{{PICKS}}', picks)
   .replace(/\{\{MOTIF:([\w-]+)\}\}/g, (_, id) => motif(id))
-  .replace(/\{\{TABS:(\w+)\}\}/g, (_, k) => tabs(k));
+  .replace(/\{\{TABS:(\w+)\}\}/g, (_, k) => tabs(k))
+  .replace('{{STICKER_SYMBOL}}', stickerSymbol);
 const left = html.match(/\{\{[A-Z]+[^}]*\}\}/);
 if (left) throw new Error(`unfilled placeholder ${left[0]}`);
 writeFileSync(join(here, 'index.html'), html);

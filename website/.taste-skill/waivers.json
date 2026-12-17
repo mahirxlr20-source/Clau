@@ -1,0 +1,17 @@
+[
+ {
+  "check": "row-gap",
+  "target": "div.tb-tile:nth-of-type(25)",
+  "reason": "25 department planners cannot fill whole rows of a 3-column phone grid; the last tile spans its row on purpose"
+ },
+ {
+  "check": "no-visual",
+  "target": "section#planners",
+  "reason": "the wall of 25 department colour blocks with their brand motifs is the section's visual (brand art, drawn as SVG)"
+ },
+ {
+  "check": "section-gaps",
+  "target": "section#questions / section#waitlist",
+  "reason": "five open FAQ answers need more than one phone screen; the rest of its second screen is air, never hidden answers"
+ }
+]

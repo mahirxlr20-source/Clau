@@ -18,8 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&display=swap" rel="stylesheet">
-<link rel="preload" href="fonts/FrauncesDisplay-700.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="preload" href="fonts/Fraunces-700.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/FrauncesDisplay-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -29,17 +28,13 @@
 <!-- The palette and type are the client's own (Tabula Brand Guide v1.0), set through start.mjs brand:
      Parchment ground, Linen surface, Ink text and action, Clay muted; Fraunces (the brand kit's own cuts) and Inter. -->
 <style>
-@font-face { font-family: "Fraunces Display"; src: url(fonts/FrauncesDisplay-700.ttf) format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url(fonts/Fraunces-700.ttf) format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Fraunces"; src: url(fonts/Fraunces-400i.ttf) format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Fraunces Text"; src: url(fonts/FrauncesText-700.ttf) format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Caveat"; src: url(fonts/Caveat-700.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(fonts/FrauncesDisplay-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
   --p-bg: #f7f2e8; --p-surface: #efe8da; --p-ink: #2b2520; --p-muted: #6d6257;
   --p-accent: #2b2520; --p-accent-ink: #f7f2e8; --p-action: #2b2520; --p-action-ink: #f7f2e8;
   --p-inv-bg: #2b2520; --p-inv-surface: #37312c; --p-inv-ink: #f7f2e8; --p-inv-muted: #a39d95;
   --p-inv-accent: #f7f2e8; --p-inv-accent-ink: #2b2520; --p-inv-action: #f7f2e8; --p-inv-action-ink: #2b2520;
-  --font-display: "Fraunces Display", "Fraunces", Georgia, serif;
+  --font-display: "Fraunces", Georgia, serif;
   --font-text: "Inter", system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 700;
@@ -57,6 +52,7 @@
 <link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
 </head>
 <body>
+{{STICKER_SYMBOL}}
 <!-- type: software
      deal: hero triptych, nav nav-centre, close close-word, footer footer-columns, rhythm space, buttons tonal,
      mark: the client's own lockup, grounds none, effect none (the brand guide rules out generated imagery)
@@ -65,7 +61,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top" aria-label="tabula, home">{{LOCKUP}}</a>
+    <a class="nav__logo" href="#top" aria-label="tabula">{{LOCKUP}}</a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#map">Map</a></div>
       <div class="nav__item"><a class="nav__link" href="#steps">Steps</a></div>
@@ -155,12 +151,12 @@
       <div class="grid grid--top">
         <h2 id="map-h" class="span-5">Your whole degree on one map</h2>
         <div class="span-6 start-7 stack-4">
-          <p class="muted">Every course your department publishes, with its prerequisites. Give each one a semester and a grade, and tabula marks what is done, ready or still locked.</p>
+          <p>Every course your department publishes, with its prerequisites. Give each one a semester and a grade, and tabula marks what is done, ready or still locked.</p>
           <a class="link" href="#steps">See the three steps</a>
         </div>
       </div>
       <div class="ui app fill tb-app" role="img" aria-label="The CSE Degree Planner's Degree map: the Program Core courses with their status beside the CGPA, the credit map and the courses that open the most others">
-        <div class="app__pane app__pane--list">
+        <div class="app__pane app__pane--list"><div class="ui tb-ui-pane">
           <div class="tb-app__bar">{{MARK}}<span><b>The CSE Degree Planner</b><small>BRACU edition · Degree</small></span></div>
           <div class="tb-pills"><i class="is-on">All</i><i>This semester</i><i>Ready to take</i><i>Locked</i><i>Done</i></div>
           <div class="tb-list">
@@ -176,8 +172,8 @@
             <div class="tb-course"><span><b>CSE 331</b> Automata and Computability<small>needs CSE 221</small></span><i class="tb-tag tb-tag--bad">Locked</i></div>
             <div class="tb-course"><span><b>CSE 340</b> Computer Architecture<small>needs CSE 260</small></span><i class="tb-tag tb-tag--bad">Locked</i></div>
           </div>
-        </div>
-        <div class="app__pane app__pane--open">
+        </div></div>
+        <div class="app__pane app__pane--open"><div class="ui tb-ui-pane">
           <div class="tb-open">
             <div class="tb-kpis">
               <div class="tb-kpi"><span class="tb-kpi__l">CGPA</span><span class="tb-kpi__v">3.65</span></div>
@@ -198,7 +194,7 @@
               <div class="tb-row"><span><b>CSE 260</b> opens 6 later courses</span><i class="tb-tag">Not scheduled</i></div>
             </div>
           </div>
-        </div>
+        </div></div>
       </div>
     </div>
   </section>
@@ -206,7 +202,7 @@
   <section class="section" id="steps" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="steps-h">
     <div class="wrap mo-pc__grid">
       <div class="mo-pc__text">
-        <h2 id="steps-h">Three steps to a full plan</h2>
+        <h2 id="steps-h">Three steps to your degree plan</h2>
         <ol class="mo-pc__steps">
           <li class="mo-pc__step">
             <h3>Pick your university and department</h3>
@@ -222,7 +218,7 @@
             </figure>
           </li>
           <li class="mo-pc__step">
-            <h3>Put in what you have taken</h3>
+            <h3>Fill in your degree map</h3>
             <p>Choose the semester and the grade for each course. Credits and CGPA follow on your university's own scale.</p>
             <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Two CSE courses with their semester and grade chosen and marked Completed, and Data Structures marked Ready">
               <div class="tb-phone" style="--acc:#1D4ED8; --tint:#DBEAFE">
@@ -237,7 +233,7 @@
             </figure>
           </li>
           <li class="mo-pc__step">
-            <h3>See what you can take next</h3>
+            <h3>See what your degree opens next</h3>
             <p>Ready and Locked tags show what each grade opens. The CGPA tab works out the GPA your target needs.</p>
             <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="The CGPA tab: a CGPA of 3.65, the GPA needed next semester for a 3.70 target, and the merit scholarship lines">
               <div class="tb-phone" style="--acc:#1D4ED8; --tint:#DBEAFE">
@@ -260,14 +256,15 @@
 
   <section class="section" id="pricing" style="--hm: 2" aria-labelledby="pricing-h">
     <div class="wrap">
-      <div class="grid grid--top fill">
-        <div class="span-4 stack-4">
-          <h2 id="pricing-h">Pricing</h2>
-          <p class="muted">Pay through SSLCommerz by card, bKash, Nagad or Rocket. Premium never renews by itself.</p>
-          <p>Both plans open all 25 planners, save to your account and export backups the HTML planners can read.</p>
-          <a class="link" href="#tools">See the semester tools</a>
+      <div class="grid grid--top">
+        <h2 id="pricing-h" class="span-5">Pricing</h2>
+        <div class="span-6 start-7 stack-4">
+          <p>Both plans open all 25 planners and save to your account. Pay through SSLCommerz by card, bKash, Nagad or Rocket; Premium never renews by itself.</p>
+          <div class="tb-pay" aria-label="Cards SSLCommerz takes"><img data-icon="visa" src="assets/icons/visa.svg" alt="Visa" width="64" height="21" loading="lazy"><img data-icon="mastercard" src="assets/icons/mastercard.svg" alt="Mastercard" width="40" height="31" loading="lazy"></div>
         </div>
-        <article class="card card--plan span-4 start-5">
+      </div>
+      <div class="grid fill tb-plans">
+        <article class="card card--plan span-6">
           <h3>Free</h3>
           <p class="muted">For mapping your degree</p>
           <p class="price"><span class="t-stat">Tk 0</span></p>
@@ -278,7 +275,7 @@
             <li>Backup export and import</li>
           </ul>
         </article>
-        <article class="card card--plan span-4 start-9 is-featured">
+        <article class="card card--plan span-6 is-featured">
           <h3>Premium</h3>
           <p class="muted">For running each semester</p>
           <p class="price"><span class="t-stat">Tk 199</span><span class="muted">for 30 days, or Tk 1,999 for 365</span></p>
@@ -297,11 +294,11 @@
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="tools-h">The semester tools in Premium. <span class="muted">Fees, deadlines, classes and logs.</span></h2>
+          <h2 id="tools-h">The planner's semester tools. <span class="muted">Fees, deadlines, classes and logs, in Premium.</span></h2>
         </div>
         <div class="grid">
           <article class="card card--row card--open span-6">
-            <h3>Adds up the semester bill</h3>
+            <h3>Adds up each semester's fees</h3>
             <p>Twelve credits at Tk 8,250 plus BRACU's Tk 14,175 semester fee comes to Tk 113,175 before any waiver.</p>
             <div class="panel">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:40px;--ay-sm:24px">
@@ -319,7 +316,7 @@
             </div>
           </article>
           <article class="card card--row card--open span-6">
-            <h3>Counts down to fee dates</h3>
+            <h3>Counts down to fee deadlines</h3>
             <p>Type the dates from the Registrar's calendar once, and each one counts down on your Home tab.</p>
             <div class="panel">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:40px;--ay-sm:24px">
@@ -342,7 +339,7 @@
       </div>
       <div class="grid">
         <article class="card card--row card--open span-6">
-            <h3>Flags clashes in your routine</h3>
+            <h3>Flags clashes in your class routine</h3>
             <p>Add each section once with its days and times. Two classes in one slot turn the grid red.</p>
             <div class="panel">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:40px;--ay-sm:24px">
@@ -353,7 +350,7 @@
                     <div class="tb-card"><div class="tb-grid">
                       <span></span><b>Sun</b><b>Mon</b><b>Tue</b><b>Wed</b>
                       <em>9am</em><i class="on">CSE 220</i><i></i><i class="on">CSE 220</i><i></i>
-                      <em>11am</em><i class="clash">Clash</i><i class="on">CSE 230</i><i></i><i class="on">CSE 230</i>
+                      <em>11am</em><i class="clash">CSE 230</i><i class="on">CSE 230</i><i></i><i class="on">CSE 230</i>
                       <em>2pm</em><i></i><i class="on">MAT 120</i><i></i><i class="on">MAT 120</i></div></div>
                     <div class="tb-card"><div class="tb-row"><span><b>CSE 220</b> Sec 04 · Sun Tue 9:30</span></div><div class="tb-row"><span><b>CSE 230</b> Sec 02 · Sun Mon Wed 11:00</span></div></div></div>
                 </div>
@@ -361,7 +358,7 @@
             </div>
           </article>
         <article class="card card--row card--open span-6">
-            <h3>Keeps your department's logs</h3>
+            <h3>Keeps your department's logs in the planner</h3>
             <p>CSE gets a final-year tracker, Law a case bank and reading log, each with its own flags.</p>
             <div class="panel">
               <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:320px;--ax:max(24px, 50% - 160px);--ay:40px;--ay-sm:24px">
@@ -383,11 +380,11 @@
     </div>
   </section>
 
-  <section class="section" id="planners" style="--hm: 2" aria-labelledby="planners-h">
+  <section class="section" id="planners" aria-labelledby="planners-h">
     <div class="wrap">
       <div class="grid grid--top">
         <h2 id="planners-h" class="span-6">25 planners, one for each department</h2>
-        <p class="span-5 start-8 muted">Each keeps its department's colour, course list, fees and grading scale. Independent and unofficial, read from the universities' pages in October 2026.</p>
+        <p class="span-6 start-7">Each keeps its department's colour, course list, fees and grading scale. Independent and unofficial, read from the universities' pages in October 2026.</p>
       </div>
       <div class="tb-wall" role="list" aria-label="The 25 planners">{{WALL}}</div>
     </div>
@@ -399,23 +396,34 @@
         <h2 id="questions-h">Questions</h2>
         <p class="muted">Write to us if yours is not here.</p>
         <a class="link" href="mailto:hello@tabula.example">Email us</a>
+        <div class="frame tb-src" role="img" aria-label="The planner's sources card: BRAC University pages read on 20 October 2026, East West University pages read on 10 October 2026, and the independence line">
+          <div class="ui tb-src__card">
+            <p class="tb-card__h">Sources and small print</p>
+            <div class="tb-row"><span><b>bracu.ac.bd</b></span><span class="tb-sum">read 20 Oct 2026</span></div>
+            <div class="tb-row"><span><b>ewubd.edu</b></span><span class="tb-sum">read 10 Oct 2026</span></div>
+            <p class="tb-note">Independent, unofficial study product. Not produced by, affiliated with or endorsed by the university named.</p>
+          </div>
+        </div>
       </div>
       <div class="faq span-6 start-7">
-        <div class="faq__item"><h3>Is tabula official?</h3><p>No. It is an independent study product, not produced by or affiliated with BRAC University or East West University. Confirm what matters with your Registrar.</p></div>
-        <div class="faq__item"><h3>Where do the courses and fees come from?</h3><p>From each university's published pages, read in October 2026. Every planner names its sources and the date.</p></div>
-        <div class="faq__item"><h3>Does my plan move to a new phone?</h3><p>Yes. What you type saves to your account and comes back when you sign in on another phone.</p></div>
-        <div class="faq__item"><h3>Does Premium renew by itself?</h3><p>No. You pay once for 30 or 365 days, and paying again adds the time on top.</p></div>
+        <div class="faq__item"><h3>Is the tabula planner official?</h3><p>No. It is an independent study product, not produced by or affiliated with BRAC University or East West University. Confirm what matters with your Registrar.</p></div>
+        <div class="faq__item"><h3>Where do the planner's courses and fees come from?</h3><p>From each university's published pages, read in October 2026. Every planner names its sources and the date.</p></div>
+        <div class="faq__item"><h3>Does my planner move to a new phone?</h3><p>Yes. What you type saves to your account and comes back when you sign in on another phone.</p></div>
+        <div class="faq__item"><h3>Does tabula Premium renew by itself?</h3><p>No. You pay once for 30 or 365 days, and paying again adds the time on top.</p></div>
         <div class="faq__item"><h3>Can I bring my data from the HTML planner?</h3><p>Yes. Export a backup from the HTML file and import it under More in the app.</p></div>
       </div>
     </div>
   </section>
 
   <section class="section" id="waitlist" style="--hm: 2" aria-labelledby="waitlist-h">
-    <div class="wrap grid grid--top fill">
-      <div class="span-6 stack-4">
-        <h2 id="waitlist-h">The waitlist for Android and iOS</h2>
-        <p class="muted">tabula is coming to the Play Store and the App Store. Leave your email and we write once, on the day it is out.</p>
-        <form class="form" action="mailto:hello@tabula.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the waitlist. We write once, when tabula is out." novalidate>
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 id="waitlist-h" class="span-5">The tabula app on Android and iOS</h2>
+        <p class="span-6 start-7">tabula is coming to the Play Store and the App Store. Leave your email and we write once, on the day it is out.</p>
+      </div>
+      <div class="grid grid--top fill tb-wl">
+        <div class="span-6">
+          <form class="form" action="mailto:hello@tabula.example" method="post" enctype="text/plain" data-endpoint="" data-sent="You are on the waitlist. We write once, when tabula is out." novalidate>
           <div class="field"><label for="f-email">Email</label>
             <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="f-email-err">
             <p class="field__error" id="f-email-err" hidden>Write an email address with an @, like name@example.com.</p></div>
@@ -425,8 +433,8 @@
           <div class="btn-row"><button class="btn btn--primary" type="submit">Join the waitlist</button></div>
           <p class="form__status" role="status" data-form-status></p>
         </form>
-      </div>
-      <div class="frame frame--split tb-frame span-6 start-7" role="img" aria-label="The tabula Home tab for the CSE Degree Planner: the cover, the CGPA and credits, and the next deadlines">
+        </div>
+        <div class="frame frame--split tb-frame span-6 start-7" role="img" aria-label="The tabula Home tab for the CSE Degree Planner: the cover, the CGPA and credits, and the next deadlines">
         <div class="tb-phone tb-phone--tall" style="--acc:#1D4ED8; --tint:#DBEAFE">
           <div class="tb-phone__top">{{MARK}}<span><b>The CSE Degree Planner</b><small>BRACU edition · Home</small></span></div>
           <div class="tb-phone__body">
@@ -460,13 +468,13 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top" aria-label="tabula, back to the top">{{LOCKUP}}</a>
+          <a class="nav__logo" href="#top" aria-label="tabula">{{LOCKUP}}</a>
           <p class="footer__lede">Real plans, real numbers.</p>
         </div>
         <div class="span-2 footer__col"><h3>Planner</h3><ul><li><a href="#map">Map</a></li><li><a href="#steps">Steps</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Premium</h3><ul><li><a href="#pricing">Pricing</a></li><li><a href="#tools">Tools</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Planners</h3><ul><li><a href="#planners">Departments</a></li><li><a href="#waitlist">Waitlist</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#questions">Questions</a></li><li><a href="mailto:hello@tabula.example">Contact</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Planners</h3><ul><li><a href="#planners">Departments</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Help</h3><ul><li><a href="#questions">Questions</a></li><li><a href="mailto:hello@tabula.example">Email us</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 tabula. Independent, unofficial study products, not produced by, affiliated with or endorsed by BRAC University or East West University.</span>

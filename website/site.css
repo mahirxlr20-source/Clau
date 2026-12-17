@@ -58,7 +58,7 @@
 .tb-cover__k { position: relative; margin: 0 0 8px; font: 600 max(10px, 3.4cqi)/1.3 var(--font-text); opacity: .9; }
 .tb-cover__t { position: relative; margin: 0; max-width: 78%; font: 700 max(18px, 9.2cqi)/1.04 var(--font-display); letter-spacing: -0.01em; }
 .tb-cover .tb-ul { position: relative; display: block; width: 34%; height: 10px; margin: 6px 0 8px; }
-.tb-cover__s { position: relative; margin: 0; font: italic 400 max(12px, 4.4cqi)/1.3 "Fraunces", Georgia, serif; opacity: .95; }
+.tb-cover__s { position: relative; margin: 0; font: 600 max(12px, 4.4cqi)/1.3 var(--font-text); opacity: .95; }
 .tb-cover__stk { position: absolute; right: 10px; top: 10px; width: max(40px, 16cqi); }
 .tb-cover__stk svg { display: block; width: 100%; height: auto; }
 .tb-piece.tb-cover { position: absolute; }
@@ -159,3 +159,51 @@
 .tb-phone--card { height: auto; max-height: none; width: 100%; border-radius: 24px; }
 .tb-phone--card .tb-phone__body { gap: 10px; }
 .tb-card--linen { background: var(--tb-linen); border-color: transparent; }
+
+/* inside a phone the UI is flat, as in the app: rules between parts, no box in a box */
+.tb-phone .tb-card, .tb-phone .tb-kpi { background: none; border: 0; border-radius: 0; padding: 0; }
+.tb-phone .tb-card { padding-top: 8px; border-top: 1px solid var(--tb-rule); }
+.tb-phone .tb-kpis { gap: 0; }
+.tb-phone .tb-kpi { padding: 6px 0; }
+.tb-phone .tb-cover--in { background: none; color: var(--acc); padding: 4px 0 0; min-height: 0; }
+.tb-phone .tb-cover--in .tb-cover__motif { display: none; }
+.tb-phone .tb-cover--in .tb-cover__k { color: var(--tb-clay); opacity: 1; }
+.tb-phone .tb-cover--in .tb-cover__t { max-width: none; }
+/* the app's panes cut their rows under a fade (a mask, like the kit's stages) */
+.app > .app__pane { -webkit-mask: linear-gradient(to bottom, #000 calc(100% - 72px), transparent calc(100% - 4px)); mask: linear-gradient(to bottom, #000 calc(100% - 72px), transparent calc(100% - 4px)); }
+.app > .app__pane::after { display: none; }
+/* the routine's sections read as calendar entries */
+.tb-grid i { color: var(--tb-ink); background: var(--tb-linen); border-radius: 2px; }
+.tb-grid i.on { background: var(--tint, #dbeafe); color: var(--tb-ink); box-shadow: inset 3px 0 0 var(--acc); }
+.tb-grid i.clash { background: #fae9dc; color: #8a2a1a; box-shadow: inset 3px 0 0 #b91c1c; }
+/* the triptych's button at the page's one button height (one look for one action) */
+.hero--triptych .hero__cta .btn { height: var(--btn-h, 44px); padding-inline: var(--s-6); font-size: var(--t-body); }
+/* wall labels at full white for contrast; the last tile spans a phone's row */
+.tb-tile small { opacity: 1; }
+@media (max-width: 639px) { .tb-tile:last-child { grid-column: 1 / -1; } .tb-tile { min-height: 44px; } }
+/* the hero collage's card shows two rows on a phone */
+@media (max-width: 639px) { .ly-collage .tb-card .tb-row:nth-of-type(n+3) { display: none; } }
+/* payment marks and the sources card */
+.tb-pay { display: flex; align-items: center; gap: var(--s-5); margin-top: var(--s-4); }
+.tb-pay img { display: block; height: 28px; width: auto; }
+.tb-src { margin-top: var(--s-6); padding: var(--s-6); background: var(--ground-bg); border-radius: var(--r-lg); }
+.tb-src__card { --tb-rule: #d8cfbf; --tb-linen: #efe8da; --tb-clay: #6d6257; font-family: var(--font-text); color: #2b2520; background: #fff; border: 1px solid #d8cfbf; border-radius: 12px; padding: 14px 16px; }
+
+.tb-plans { margin-top: var(--s-7); }
+/* the steps at rest on a phone: square visuals, so the three steps fill their two screens */
+@media (max-width: 639px) { #steps .mo-pc__visual--lit { aspect-ratio: 1 / 1; } }
+
+/* a pane's UI is its own fragment: no box of its own, cut by the pane */
+.tb-ui-pane { background: none; border: 0; box-shadow: none; border-radius: 0; }
+/* card titles in Fraunces 700, the brand heading face */
+.card > h3, .card--plan h3 { font-family: "Fraunces", Georgia, serif; font-weight: 700; letter-spacing: 0; }
+/* the routine's sections: entries with a coloured edge, no fill */
+.tb-grid i, .tb-grid i.on, .tb-grid i.clash { background: none; border-radius: 0; }
+.tb-grid i { box-shadow: inset 0 0 0 1px var(--tb-linen); }
+.tb-grid i.on { box-shadow: inset 3px 0 0 var(--acc), inset 0 0 0 1px var(--tb-linen); color: var(--tb-ink); }
+.tb-grid i.clash { box-shadow: inset 3px 0 0 #b91c1c, inset 0 0 0 1px #f0c9b8; color: #8a2a1a; }
+.tb-wl { margin-top: var(--s-7); }
+@media (max-width: 639px) { #waitlist .tb-frame { min-height: 560px; } }
+
+/* FAQ questions in the same subheading face as the card titles */
+.faq .faq__item > h3 { font-family: "Fraunces", Georgia, serif; font-weight: 700; }

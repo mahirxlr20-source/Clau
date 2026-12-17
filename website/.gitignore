@@ -4,3 +4,5 @@ tiles/
 .taste-skill/gate/
 .taste-skill/*.txt
 .taste-skill/consistency/
+.taste-skill/gate*.json
+.taste-skill/build*.json
